@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🎹 Hannah's Keyboard Synth 🎹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ---------------------- Global Styles ---------------------- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background-color: #f0f0f0;
+    overflow-x: hidden;
+}
+
+h1 {
+    text-align: center;
+    color: #ff6600;
+    margin-top: 30px;
+    font-size: 3rem;
+    text-shadow: 2px 2px 5px #aaa;
+}
+
+/* ---------------------- Keyboard ---------------------- */
+.keyboard {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+    position: relative;
+}
+
+.key {
+    width: 60px;
+    height: 200px;
+    margin: 2px;
+    background: white;
+    border: 2px solid #333;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    font-weight: bold;
+    font-size: 1.2rem;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    transition: transform 0.1s, background 0.1s;
+}
+
+.key.black {
+    width: 40px;
+    height: 120px;
+    background: #333;
+    color: #fff;
+    margin-left: -20px;
+    margin-right: -20px;
+    z-index: 1;
+}
+
+.key.active {
+    transform: translateY(5px);
+    background-color: #ffcc00 !important;
+}
+
+/* ---------------------- Controls ---------------------- */
+.controls {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 1.1rem;
+}
+
+.controls label {
+    margin: 0 10px;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<h1>🎹 Hannah's Synth 🎹</h1>
+
+<!-- Virtual Keyboard -->
+<div class="keyboard">
+    <div class="key" data-key="90">Z</div>
+    <div class="key black" data-key="83">S</div>
+    <div class="key" data-key="88">X</div>
+    <div class="key black" data-key="68">D</div>
+    <div class="key" data-key="67">C</div>
+    <div class="key" data-key="86">V</div>
+    <div class="key black" data-key="71">G</div>
+    <div class="key" data-key="66">B</div>
+    <div class="key black" data-key="72">H</div>
+    <div class="key" data-key="78">N</div>
+    <div class="key black" data-key="74">J</div>
+    <div class="key" data-key="77">M</div>
+
+    <div class="key" data-key="81">Q</div>
+  <div class="key black" data-key="50">2</div>
+  <div class="key" data-key="87">W</div>
+  <div class="key black" data-key="51">3</div>
+  <div class="key" data-key="69">E</div>
+  <div class="key" data-key="82">R</div>
+  <div class="key black" data-key="53">5</div>
+  <div class="key" data-key="84">T</div>
+  <div class="key black" data-key="54">6</div>
+  <div class="key" data-key="89">Y</div>
+  <div class="key black" data-key="55">7</div>
+  <div class="key" data-key="85">U</div>
+</div>
+
+<div class="controls">
+  <label for="waveform">Waveform:
+    <select id="waveform">
+      <option value="sine">Sine</option>
+      <option value="sawtooth">Sawtooth</option>
+    </select>
+  </label>
+  <label>Synth Mode:</label>
+    <select id="synthMode">
+        <option value="additive">Additive</option>
+        <option value="am">AM</option>
+        <option value="fm">FM</option>
+    </select>
+    <label>LFO Depth</label>
+        <input type="range" id="lfoDepth" min="0" max="20" value="5">
+
+        <label>LFO Rate</label>
+        <input type="range" id="lfoRate" min="0.1" max="10" step="0.1" value="5">
+
+</div>
+<h3>Synthesis Parameters</h3>
+
+<label>Partials</label>
+<input id="partials" type="range" min="1" max="6" value="3">
+
+<label>Partial Roll-off</label>
+<input id="rolloff" type="range" min="0.1" max="1" step="0.1" value="0.5">
+
+<hr>
+
+<label>AM Mod Frequency</label>
+<input id="amFreq" type="range" min="1" max="50" value="5">
+
+<label>AM Depth</label>
+<input id="amDepth" type="range" min="0" max="1" step="0.05" value="0.5">
+
+<hr>
+
+<label>FM Mod Frequency</label>
+<input id="fmFreq" type="range" min="10" max="300" value="100">
+
+<label>FM Index</label>
+<input id="fmIndex" type="range" min="0" max="500" value="200">
+
+<hr>
+
+<h3>Envelope</h3>
+
+<label>Attack</label>
+<input id="attack" type="range" min="0.01" max="1" step="0.01" value="0.02">
+
+<label>Decay</label>
+<input id="decay" type="range" min="0.01" max="1" step="0.01" value="0.1">
+
+<label>Sustain</label>
+<input id="sustain" type="range" min="0.1" max="1" step="0.05" value="0.6">
+
+<label>Release</label>
+<input id="release" type="range" min="0.01" max="1" step="0.01" value="0.25">
+
+
+
+  <script src="main.js"></script>
+
+</body>
+</html>
